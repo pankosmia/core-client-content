@@ -36,7 +36,7 @@ const getEditDocumentKeys = (data) => {
   return map;
 };
 
-function DataGridComponent({
+function ContentTable({
   reposModCount,
   setReposModCount,
   isNormal,
@@ -431,4 +431,4 @@ function DataGridComponent({
   );
 }
 
-export default DataGridComponent;
+export default ContentTable;

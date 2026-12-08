@@ -35,8 +35,8 @@ importers:
         specifier: ^0.0.5
         version: 0.0.5
       pankosmia-rcl:
-        specifier: 0.8.18
-        version: 0.8.18(3e20000332ecb44860f905e70a86dc23)
+        specifier: 0.8.24
+        version: 0.8.24(3e20000332ecb44860f905e70a86dc23)
       react:
         specifier: ^19.2.8
         version: 19.2.8
@@ -3971,10 +3971,10 @@ packages:
       }
     engines: { node: ">=24", pnpm: 11.20.0 }
 
-  pankosmia-rcl@0.8.18:
+  pankosmia-rcl@0.8.24:
     resolution:
       {
-        integrity: sha512-LY6h1vdPBqA/7zASNtP8ZEQ3riSB3lXWJsaTUUWe4le0KgF2tUDsybfqmMrqOry3MrMZStyA2ceaU8YXq15ZjQ==,
+        integrity: sha512-InojEOR7byd8Fs74nCNMDnyU5ywCWPK8NedUZtq3/0L849RfjXayy5IuQU3bIb64GuY+ESgtpCTaY7Tsecto4Q==,
       }
     engines: { node: ">=24", pnpm: 11.20.0 }
     peerDependencies:
@@ -7631,7 +7631,7 @@ snapshots:
 
   pankosmia-lib@0.0.5: {}
 
-  pankosmia-rcl@0.8.18(3e20000332ecb44860f905e70a86dc23):
+  pankosmia-rcl@0.8.24(3e20000332ecb44860f905e70a86dc23):
     dependencies:
       "@emotion/cache": 11.14.0
       "@emotion/react": 11.13.3(@types/react@19.2.18)(react@19.2.8)(supports-color@7.2.0)
