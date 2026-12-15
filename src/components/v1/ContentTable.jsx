@@ -20,6 +20,7 @@ import { doI18n } from "pankosmia-lib/i18n";
 import {
   PanMenuWrapper,
   i18nContext,
+  debugContext,
   PanListTable,
   SelectRessourcesHeader,
   FullPageLayout,
@@ -34,18 +35,21 @@ import {
 } from "react";
 import { Grid } from "@mui/system";
 
+import ContentRowButtonPlusMenu from "../ContentRowButtonPlusMenu"; // adjust the path
+
 export default function ContentTable() {
   const [summaries, setSummaries] = useState(null);
   // filtered list, reported by SelectRessourcesHeader
   const [filtered, setFiltered] = useState([]);
   const { i18nRef } = useContext(i18nContext);
+  const { debugRef } = useContext(debugContext);
   const t = (key) => doI18n(key, i18nRef.current);
 
-  // Dialog / selection state (used by handleNew and handleItemClick)
-  const [newRessource, setNewRessource] = useState(null);
-  const [selectDialogRessourceOpen, setSelectDialogRessourceOpen] =
-    useState(false);
-  const [layoutDialogOpen, setLayoutDialogOpen] = useState(false);
+  // Bumped by the row menu after copy / archive / delete… → reload the list
+  const [reposModCount, setReposModCount] = useState(0);
+  // Needed by the row menu (export, new book, version manager…)
+  const [clientInterfaces, setClientInterfaces] = useState(null);
+  const [clientConfig, setClientConfig] = useState(null);
 
   // Below "sm": FAB floats at the bottom of the list, medium size.
   // From "sm" up: FAB sits in the header, large size.
@@ -67,17 +71,7 @@ export default function ContentTable() {
     action?.();
   };
 
-  const handleNew = () => {
-    setSelectDialogRessourceOpen(false);
-    setLayoutDialogOpen(true);
-  };
-
-  const handleItemClick = (entry) => {
-    setNewRessource(entry.local_path);
-    setSelectDialogRessourceOpen(false);
-    setLayoutDialogOpen(true);
-  };
-
+  // Local resources
   useEffect(() => {
     async function getSummaries() {
       let sum = await getJson("/api/burrito/metadata/summaries");
@@ -91,6 +85,25 @@ export default function ContentTable() {
       }
     }
     getSummaries();
+  }, [reposModCount]);
+
+  // Client interfaces + config, for the row menu
+  // Use the same URLs as the page where ContentRowButtonPlusMenu already works
+  useEffect(() => {
+    async function getClientData() {
+      const interfacesResponse = await getJson(
+        "/api/client-interfaces",
+        debugRef.current,
+      );
+      if (interfacesResponse.ok) setClientInterfaces(interfacesResponse.json);
+
+      const configResponse = await getJson(
+        "/api/client-config",
+        debugRef.current,
+      );
+      if (configResponse.ok) setClientConfig(configResponse.json);
+    }
+    getClientData();
   }, []);
 
   // Scroll area height = from the top of the list to the bottom of the window
@@ -117,6 +130,21 @@ export default function ContentTable() {
       ro.disconnect();
     };
   }, [summaries]);
+
+  // 3-dots menu for one row
+  const rowMenu = (entry) => {
+    const org = entry.local_path.split("/")[1];
+    return (
+      <ContentRowButtonPlusMenu
+        repoInfo={{ ...entry, path: entry.local_path }}
+        reposModCount={reposModCount}
+        setReposModCount={setReposModCount}
+        isNormal={!["_archived_", "_quarantine_"].includes(org)}
+        clientInterfaces={clientInterfaces}
+        clientConfig={clientConfig}
+      />
+    );
+  };
 
   const addFab = (
     <Fab
@@ -183,8 +211,15 @@ export default function ContentTable() {
             overflowY: "auto",
           }}
         >
-          {summaries && (
-            <PanListTable list={filtered} onItemClick={handleItemClick} />
+          {summaries && clientInterfaces && (
+            <PanListTable
+              list={filtered}
+              IconButtonSecondary={
+                clientInterfaces && filtered[0]
+                  ? rowMenu(filtered[0])
+                  : undefined
+              }
+            />
           )}
 
           {/* Sticky FAB lives inside the scroll container so it sticks */}

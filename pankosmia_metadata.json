@@ -136,11 +136,9 @@
       "fr": "Livre(s)",
       "id": "buku atau buku-buku"
     },
-    "export": {
-      "en": "Export",
-      "es": "Exportar",
-      "fr": "Exporter",
-      "id": "Ekspor"
+    "export_as": {
+      "en": "Export as...",
+      "fr": "Exporter au format..."
     },
     "cancel": {
       "en": "Cancel",
@@ -193,9 +191,8 @@
     },
 
     "delete_content": {
-      "en": "Delete",
-      "fr": "Supprimer",
-      "id": "@Hapus konten ini"
+      "en": "Delete from device",
+      "fr": "Supprimer de l'appareil"
     },
     "repo_deleted": {
       "en": "Document deleted",
@@ -328,9 +325,7 @@
     },
     "quarantine_content": {
       "en": "Quarantine",
-      "fr": "Mettre en quarantaine",
-      "es": "Poner en cuarentena",
-      "id": "Karintina"
+      "fr": "Quarantaine"
     },
     "about_to_quarantine_content": {
       "en": "Do you want to quarantine this document?",
@@ -369,10 +364,8 @@
       "id": "@Konten yang diarsipkan"
     },
     "archive_content": {
-      "en": "Archive",
-      "fr": "Archiver",
-      "es": "Archivar",
-      "id": "Arsip"
+      "en": "Archives",
+      "fr": "Archives"
     },
     "about_to_archive_content": {
       "en": "Do you want to archive this document?",
@@ -776,10 +769,9 @@
       "fr": "Partager quand même",
       "id": "Lanjutkan dan membarui"
     },
-    "generate_pdf": {
-      "en": "Save as PDF",
-      "fr": "Sauvegarder au format PDF",
-      "id": "Simpan sebagai PDF"
+    "print_as_pdf": {
+      "en": "Print as PDF",
+      "fr": "Imprimer au format PDF"
     },
 
     "print": {
@@ -883,6 +875,14 @@
       "en": "Switch the app online to use this feature",
       "es": "Cambia la aplicación a modo en línea para utilizar esta función",
       "fr": "Passez l'application en ligne pour utiliser cette fonctionnalité"
+    },
+    "book_manager": {
+      "fr": "Gestionnaire de livre",
+      "en": "Book manager"
+    },
+    "move_to": {
+      "en": "Move to...",
+      "fr": "Déplacer vers..."
     }
   }
 }
