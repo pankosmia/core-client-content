@@ -1,10 +1,10 @@
 import { useContext } from "react";
-import { DialogContent, DialogContentText, Typography } from "@mui/material";
+import { DialogContent, DialogContentText } from "@mui/material";
 import { doI18n } from "pankosmia-lib/i18n";
 import { postEmpty } from "pankosmia-lib/http";
 import { i18nContext, debugContext } from "pankosmia-rcl";
 import { enqueueSnackbar } from "notistack";
-import { PanDialog, PanDialogActions } from "pankosmia-rcl";
+import { PanBasicDialog, PanDialogActionsArray } from "pankosmia-rcl";
 
 function QuarantineContent({
   repoInfo,
@@ -38,37 +38,31 @@ function QuarantineContent({
   };
 
   return (
-    <PanDialog
-      titleLabel={doI18n("pages:content:quarantine_content", i18nRef.current)}
+    <PanBasicDialog
+      titleLabel={`${doI18n("pages:content:quarantine_title", i18nRef.current)}`}
       isOpen={open}
       closeFn={() => closeFn()}
-      fullWidth={false}
-      size={"md"}
-    >
-      <DialogContent>
-        <DialogContentText>
-          <Typography variant="h6">{repoInfo.name}</Typography>
-          <Typography>
-            {doI18n(
-              "pages:content:about_to_quarantine_content",
-              i18nRef.current,
-            )}
-          </Typography>
-        </DialogContentText>
-      </DialogContent>
-      <PanDialogActions
-        actionFn={async () => {
-          await quarantineRepo(repoInfo.path);
-          closeFn();
-        }}
-        actionLabel={doI18n(
+      actionsButtonArray={PanDialogActionsArray({
+        actionLabel: doI18n(
           "pages:content:quarantine_content",
           i18nRef.current,
-        )}
-        closeFn={() => closeFn()}
-        closeLabel={doI18n("pages:content:cancel", i18nRef.current)}
-      />
-    </PanDialog>
+        ),
+        closeFn: () => closeFn(),
+        closeLabel: doI18n("pages:content:cancel", i18nRef.current),
+        closeOnAction: false,
+        actionFn: async () => {
+          await quarantineRepo(repoInfo.path);
+          closeFn();
+        },
+      })}
+    >
+      <DialogContentText>
+        {doI18n(
+          "pages:content:about_to_quarantine_content",
+          i18nRef.current,
+        ).replace("{document_name}", repoInfo.name)}
+      </DialogContentText>
+    </PanBasicDialog>
   );
 }
 

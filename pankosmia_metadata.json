@@ -65,11 +65,29 @@
       "fr": "Nouveau document",
       "id": "Dokumen Baru"
     },
-    "fab_import": {
+    "add": {
+      "en": "Add",
+      "fr": "Ajouter",
+      "es": "Añadir",
+      "id": "Tambah"
+    },
+    "new": {
+      "en": "New",
+      "fr": "Nouveau",
+      "es": "Nuevo",
+      "id": "Baru"
+    },
+    "import": {
       "en": "Import",
       "fr": "Importer",
-      "id": "Impor",
-      "es": "Importar"
+      "es": "Importar",
+      "id": "Impor"
+    },
+    "download": {
+      "en": "Download",
+      "fr": "Télécharger",
+      "es": "Descargar",
+      "id": "Unduh"
     },
     "download_content": {
       "en": "Download from internet",
@@ -78,10 +96,10 @@
       "id": "@Unduh dari Internet"
     },
     "import_content": {
-      "en": "Import from computer",
-      "es": "Importar desde la computadora",
-      "fr": "Importer depuis l'ordinateur",
-      "id": "Impor dari komputer"
+      "en": "Drop a Burrito ZIP file",
+      "es": "Suelta un archivo ZIP de Burrito",
+      "fr": "Déposez un fichier ZIP Burrito",
+      "id": "Letakkan file ZIP Burrito"
     },
     "add_book_checkbox": {
       "en": "Add a Bible book",
@@ -191,8 +209,12 @@
     },
 
     "delete_content": {
-      "en": "Delete from device",
-      "fr": "Supprimer de l'appareil"
+      "en": "Delete",
+      "fr": "Supprimer"
+    },
+    "delete_title": {
+      "en": "Delete?",
+      "fr": "Supprimer ?"
     },
     "repo_deleted": {
       "en": "Document deleted",
@@ -205,9 +227,8 @@
       "id": "@Tidak dapat hapus konten"
     },
     "about_to_delete_content": {
-      "en": "Do you want to delete this document? This operation cannot be undone.",
-      "fr": "Voulez-vous supprimer ce document ? Cette opération est irréversible.",
-      "id": "@Akan menghapus konten ini. Operasi ini tidak dapat dibalikkan. Klik \"batal\" kecuali yakin ingin menghapus konten ini secara permanen."
+      "en": "{document_name} will be permanently deleted. This only impacts the project on your device and won't delete any copy elsewhere.",
+      "fr": "{document_name} sera définitivement supprimé. Cela n'affecte que le projet sur votre appareil et ne supprimera aucune copie se trouvant ailleurs."
     },
     "do_delete_button": {
       "en": "Delete",
@@ -289,15 +310,15 @@
     },
     "copy_content": {
       "en": "Create editable copy",
-      "es": "Crear copia editable",
-      "fr": "Créer une copie éditable",
-      "id": "@Buat duplikat local"
+      "fr": "Créer une copie éditable"
+    },
+    "copy_title": {
+      "en": "Create editable copy?",
+      "fr": "Créer une copie éditable ?"
     },
     "about_to_copy_content": {
-      "en": "Do you want to create an editable copy of this document?",
-      "es": "¿Desea crear una copia editable de este documento?",
-      "fr": "Voulez-vous créer une copie éditable de ce document ?",
-      "id": "@Duplikat local akan dibuat"
+      "en": "{document_name} will be duplicated as new project you can edit",
+      "fr": "{document_name} sera dupliqué comme nouveau projet que vous pourrez éditer"
     },
     "do_copy_button": {
       "en": "Create",
@@ -327,11 +348,13 @@
       "en": "Quarantine",
       "fr": "Quarantaine"
     },
+    "quarantine_title": {
+      "en": "Quarantine?",
+      "fr": "Quarantaine ?"
+    },
     "about_to_quarantine_content": {
-      "en": "Do you want to quarantine this document?",
-      "es": "¿Desea poner este documento en cuarentena?",
-      "fr": "Voulez-vous mettre ce document en quarantaine ?",
-      "id": "@Konten akan dikarantina"
+      "en": "{document_name} will be isolated. This is useful to fix a broken project without it accidentally sending corrupted data to others.",
+      "fr": "{document_name} sera isolé. Cela permet de réparer un projet endommagé sans qu'il n'envoie accidentellement des données corrompues aux autres."
     },
     "label": {
       "en": "Label",
@@ -364,14 +387,16 @@
       "id": "@Konten yang diarsipkan"
     },
     "archive_content": {
-      "en": "Archives",
-      "fr": "Archives"
+      "en": "Archive",
+      "fr": "Archive"
+    },
+    "archive_title": {
+      "en": "Archive?",
+      "fr": "Archive ?"
     },
     "about_to_archive_content": {
-      "en": "Do you want to archive this document?",
-      "es": "¿Desea archivar este documento?",
-      "fr": "Voulez-vous archiver ce document ?",
-      "id": "@Konten akan diarsipkan"
+      "en": "{document_name} will be moved to the archives and will no longer appear on other pages",
+      "fr": "{document_name} sera déplacé vers les archives et n'apparaîtra plus sur les autres pages"
     },
     "could_not_archive_repo": {
       "en": "The document could not be archived",
@@ -843,10 +868,6 @@
     "about_repo": {
       "en": "About repo"
     },
-    "import_burrito_click": {
-      "en": "Import Burrito ZIP file",
-      "es": "Subir archivo Burrito ZIP"
-    },
     "file_invalid": {
       "en": "The file is invalid",
       "es": "El archivo no es válido"
@@ -877,7 +898,7 @@
       "fr": "Passez l'application en ligne pour utiliser cette fonctionnalité"
     },
     "book_manager": {
-      "fr": "Gestionnaire de livre",
+      "fr": "Gestionnaire de livres",
       "en": "Book manager"
     },
     "move_to": {

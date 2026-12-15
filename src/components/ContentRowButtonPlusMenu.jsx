@@ -203,15 +203,6 @@ function ContentRowButtonPlusMenu({
 
   // Move to…: local copy, archive, quarantine
   const moveItems = [];
-  if (editFlavors.includes(flavor)) {
-    moveItems.push({
-      id: "copy",
-      label: t("pages:content:copy_content"),
-      onClick: openDialog(setCopyContentAnchorEl),
-      disabled:
-        org === "_local_" || localRepos.includes("_local_/_local_/" + repoName),
-    });
-  }
   if (isArchiveMenuEnabled) {
     moveItems.push(
       {
@@ -340,6 +331,19 @@ function ContentRowButtonPlusMenu({
 
   if (isNormal) {
     const firstGroup = [
+      ...(editFlavors.includes(flavor)
+        ? [
+            renderItem({
+              id: "copy",
+              icon: "",
+              label: t("pages:content:copy_title"),
+              onClick: openDialog(setCopyContentAnchorEl),
+              disabled:
+                org === "_local_" ||
+                localRepos.includes("_local_/_local_/" + repoName),
+            }),
+          ]
+        : []),
       ...pdfExports.map((item) =>
         renderItem({
           id: `pdf-${item.label}`,

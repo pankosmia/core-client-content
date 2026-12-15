@@ -1,8 +1,10 @@
 import {
   Box,
+  Divider,
   Fab,
   ListItemIcon,
   ListItemText,
+  Menu,
   MenuItem,
   Typography,
   useMediaQuery,
@@ -21,6 +23,8 @@ import {
   PanMenuWrapper,
   i18nContext,
   debugContext,
+  netContext,
+  clientConfigContext,
   PanListTable,
   SelectRessourcesHeader,
   FullPageLayout,
@@ -36,6 +40,7 @@ import {
 import { Grid } from "@mui/system";
 
 import ContentRowButtonPlusMenu from "../ContentRowButtonPlusMenu"; // adjust the path
+import ImportBurrito from "../ImportBurrito";
 
 export default function ContentTable() {
   const [summaries, setSummaries] = useState(null);
@@ -43,6 +48,8 @@ export default function ContentTable() {
   const [filtered, setFiltered] = useState([]);
   const { i18nRef } = useContext(i18nContext);
   const { debugRef } = useContext(debugContext);
+  const { enabledRef } = useContext(netContext);
+  const { clientConfigRef } = useContext(clientConfigContext);
   const t = (key) => doI18n(key, i18nRef.current);
 
   // Bumped by the row menu after copy / archive / delete… → reload the list
@@ -59,6 +66,8 @@ export default function ContentTable() {
   // Add menu (New / Import / Download)
   const [addMenuAnchor, setAddMenuAnchor] = useState(null);
   const [addMenuOpen, setAddMenuOpen] = useState(false);
+  const [createMenuAnchor, setCreateMenuAnchor] = useState(null);
+  const [importDialogOpen, setImportDialogOpen] = useState(false);
 
   const openAddMenu = (event) => {
     setAddMenuAnchor(event.currentTarget);
@@ -70,6 +79,28 @@ export default function ContentTable() {
     setAddMenuOpen(false);
     action?.();
   };
+
+  const createItems = Object.entries(clientInterfaces ?? {}).flatMap(
+    ([category, categoryValue]) =>
+      Object.values(categoryValue?.endpoints ?? {}).flatMap((endpoint) =>
+        (endpoint?.create_document ?? []).map((doc) => ({
+          label: doI18n(doc.label, i18nRef.current),
+          url: `/clients/${category}#${doc.url}`,
+        })),
+      ),
+  );
+  const textTranslationIndex = createItems.findIndex((item) =>
+    item.url.includes("/createDocument/textTranslation"),
+  );
+  if (textTranslationIndex > 0) {
+    createItems.unshift(createItems.splice(textTranslationIndex, 1)[0]);
+  }
+
+  const internetAccess =
+    clientConfigRef.current["_global"]
+      ?.find((section) => section.id === "internetConfig")
+      ?.fields?.find((field) => field.id === "internetConnectionAccess")
+      ?.value ?? true;
 
   // Local resources
   useEffect(() => {
@@ -157,7 +188,7 @@ export default function ContentTable() {
       sx={{ flexShrink: 0 }}
     >
       <AddIcon sx={{ mr: 1 }} />
-      <Typography>{t("pages:ensemble-workspace:add")}</Typography>
+      <Typography>{t("pages:content:add")}</Typography>
     </Fab>
   );
 
@@ -167,24 +198,37 @@ export default function ContentTable() {
       isOpen={addMenuOpen}
       setIsOpen={setAddMenuOpen}
     >
-      {/* <MenuItem onClick={runAddAction(handleNew)}>
-        <ListItemIcon>
-          <CreateNewFolderOutlinedIcon fontSize="small" />
-        </ListItemIcon>
-        <ListItemText>{t("pages:ensemble-workspace:new")}</ListItemText>
-      </MenuItem>
-      <MenuItem onClick={runAddAction(onImport)} disabled={!onImport}>
+      <MenuItem onClick={runAddAction(() => setImportDialogOpen(true))}>
         <ListItemIcon>
           <FileUploadOutlinedIcon fontSize="small" />
         </ListItemIcon>
-        <ListItemText>{t("pages:ensemble-workspace:import")}</ListItemText>
+        <ListItemText>{t("pages:content:import")}</ListItemText>
       </MenuItem>
-      <MenuItem onClick={runAddAction(onDownload)} disabled={!onDownload}>
+      {internetAccess && (
+        <MenuItem
+          onClick={runAddAction(() => {
+            window.location.href = "/clients/download";
+          })}
+          disabled={!enabledRef.current}
+        >
+          <ListItemIcon>
+            <FileDownloadOutlinedIcon fontSize="small" />
+          </ListItemIcon>
+          <ListItemText>{t("pages:content:download")}</ListItemText>
+        </MenuItem>
+      )}
+      <Divider />
+      <MenuItem
+        onClick={(event) => {
+          setCreateMenuAnchor(event.currentTarget);
+        }}
+        disabled={createItems.length === 0}
+      >
         <ListItemIcon>
-          <FileDownloadOutlinedIcon fontSize="small" />
+          <CreateNewFolderOutlinedIcon fontSize="small" />
         </ListItemIcon>
-        <ListItemText>{t("pages:ensemble-workspace:download")}</ListItemText>
-      </MenuItem> */}
+        <ListItemText>{t("pages:content:new")}</ListItemText>
+      </MenuItem>
     </PanMenuWrapper>
   );
 
@@ -240,6 +284,30 @@ export default function ContentTable() {
         </Box>
 
         {addMenu}
+        <Menu
+          anchorEl={createMenuAnchor}
+          open={Boolean(createMenuAnchor)}
+          onClose={() => setCreateMenuAnchor(null)}
+        >
+          {createItems.map((item) => (
+            <MenuItem
+              key={item.url}
+              onClick={() => {
+                setCreateMenuAnchor(null);
+                setAddMenuOpen(false);
+                window.location.href = item.url;
+              }}
+            >
+              {item.label}
+            </MenuItem>
+          ))}
+        </Menu>
+        <ImportBurrito
+          open={importDialogOpen}
+          closeFn={() => setImportDialogOpen(false)}
+          reposModCount={reposModCount}
+          setReposModCount={setReposModCount}
+        />
       </Grid>
     </FullPageLayout>
   );
