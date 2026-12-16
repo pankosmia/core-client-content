@@ -1,5 +1,5 @@
 import { useContext, useState, useEffect } from "react";
-import { Box, Button, Tooltip, Typography } from "@mui/material";
+import { Box, Button, DialogContent, Typography } from "@mui/material";
 import { enqueueSnackbar } from "notistack";
 import { doI18n } from "pankosmia-lib/i18n";
 import { i18nContext } from "pankosmia-rcl";
@@ -98,39 +98,42 @@ function ImportBurrito({ open, closeFn, reposModCount, setReposModCount }) {
         closeOnAction: false,
       })}
     >
-      <Box
-        sx={{
-          gap: 2,
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          flexDirection: "column",
-        }}
-      >
-        <Typography variant="body1">
-          {doI18n("pages:content:import_content", i18nRef.current)}
-        </Typography>
-        <Button
-          onClick={openFilePicker}
-          type="button"
-          disabled={loading}
-          variant="contained"
-          color="primary"
-          component="span"
-          startIcon={<DriveFolderUploadOutlinedIcon />}
+      <DialogContent>
+        <Box
+          sx={{
+            width: "fit-content",
+            gap: 2,
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            flexDirection: "column",
+          }}
         >
-          {loading
-            ? "Reading File..."
-            : filePicked?.name
-              ? filePicked?.name
-              : doI18n("pages:content:import", i18nRef.current)}
-        </Button>
-        {filePicked && !isZip && (
-          <Typography variant="caption" color="textSecondary">
-            {doI18n("pages:content:file_invalid", i18nRef.current)}
+          <Typography variant="body1">
+            {doI18n("pages:content:import_content", i18nRef.current)}
           </Typography>
-        )}
-      </Box>
+          <Button
+            onClick={openFilePicker}
+            type="button"
+            disabled={loading}
+            variant="contained"
+            color="primary"
+            component="span"
+            startIcon={<DriveFolderUploadOutlinedIcon />}
+          >
+            {loading
+              ? "Reading File..."
+              : filePicked?.name
+                ? filePicked?.name
+                : doI18n("pages:content:import", i18nRef.current)}
+          </Button>
+          {filePicked && !isZip && (
+            <Typography variant="caption" color="textSecondary">
+              {doI18n("pages:content:file_invalid", i18nRef.current)}
+            </Typography>
+          )}
+        </Box>
+      </DialogContent>
     </PanBasicDialog>
   );
 }

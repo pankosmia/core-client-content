@@ -336,7 +336,7 @@ function ContentRowButtonPlusMenu({
             renderItem({
               id: "copy",
               icon: "",
-              label: t("pages:content:copy_title"),
+              label: t("pages:content:copy_content"),
               onClick: openDialog(setCopyContentAnchorEl),
               disabled:
                 org === "_local_" ||

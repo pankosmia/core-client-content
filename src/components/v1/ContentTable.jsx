@@ -256,14 +256,7 @@ export default function ContentTable() {
           }}
         >
           {summaries && clientInterfaces && (
-            <PanListTable
-              list={filtered}
-              IconButtonSecondary={
-                clientInterfaces && filtered[0]
-                  ? rowMenu(filtered[0])
-                  : undefined
-              }
-            />
+            <PanListTable list={filtered} renderSecondaryAction={rowMenu} />
           )}
 
           {/* Sticky FAB lives inside the scroll container so it sticks */}
