@@ -58,12 +58,12 @@ function FabPlusMenu({ clientInterfaces, reposModCount, setReposModCount }) {
           variant="extended"
           color="primary"
           size="small"
-          aria-label={doI18n("pages:content:fab_import", i18nRef.current)}
+          aria-label={doI18n("pages:content:import", i18nRef.current)}
           onClick={(event) => setImportAnchorEl(event.currentTarget)}
         >
           <DriveFolderUploadOutlinedIcon sx={{ mr: 1 }} />
           <Typography variant="body2">
-            {doI18n("pages:content:fab_import", i18nRef.current)}
+            {doI18n("pages:content:import", i18nRef.current)}
           </Typography>
         </Fab>
         <Menu

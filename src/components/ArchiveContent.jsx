@@ -4,7 +4,7 @@ import { postEmpty } from "pankosmia-lib/http";
 import { doI18n } from "pankosmia-lib/i18n";
 import { i18nContext, debugContext } from "pankosmia-rcl";
 import { enqueueSnackbar } from "notistack";
-import { PanDialog, PanDialogActions } from "pankosmia-rcl";
+import { PanBasicDialog, PanDialogActionsArray } from "pankosmia-rcl";
 
 function ArchiveContent({
   repoInfo,
@@ -35,32 +35,28 @@ function ArchiveContent({
   };
 
   return (
-    <PanDialog
-      titleLabel={doI18n("pages:content:archive_content", i18nRef.current)}
+    <PanBasicDialog
+      titleLabel={`${doI18n("pages:content:archive_title", i18nRef.current)}`}
       isOpen={open}
       closeFn={() => closeFn()}
-      size={"md"}
-      fullWidth={false}
-    >
-      <DialogContent>
-        <DialogContentText>
-          <Typography variant="h6">{repoInfo.name}</Typography>
-          <Typography>
-            {doI18n("pages:content:about_to_archive_content", i18nRef.current)}
-          </Typography>
-        </DialogContentText>
-      </DialogContent>
-
-      <PanDialogActions
-        actionFn={async () => {
+      actionsButtonArray={PanDialogActionsArray({
+        actionLabel: doI18n("pages:content:archive_content", i18nRef.current),
+        closeFn: () => closeFn(),
+        closeLabel: doI18n("pages:content:cancel", i18nRef.current),
+        closeOnAction: false,
+        actionFn: async () => {
           await archiveRepo(repoInfo.path);
           closeFn();
-        }}
-        actionLabel={doI18n("pages:content:archive_content", i18nRef.current)}
-        closeFn={() => closeFn()}
-        closeLabel={doI18n("pages:content:cancel", i18nRef.current)}
-      />
-    </PanDialog>
+        },
+      })}
+    >
+      <DialogContentText>
+        {doI18n(
+          "pages:content:about_to_archive_content",
+          i18nRef.current,
+        ).replace("{document_name}", repoInfo.name)}
+      </DialogContentText>
+    </PanBasicDialog>
   );
 }
 
