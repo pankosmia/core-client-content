@@ -17,7 +17,7 @@ import CreateNewFolderOutlinedIcon from "@mui/icons-material/CreateNewFolderOutl
 import FileUploadOutlinedIcon from "@mui/icons-material/FileUploadOutlined";
 import FileDownloadOutlinedIcon from "@mui/icons-material/FileDownloadOutlined";
 
-import { getJson } from "pankosmia-lib/http";
+import { getJson, postEmpty } from "pankosmia-lib/http";
 import { doI18n } from "pankosmia-lib/i18n";
 import {
   PanMenuWrapper,
@@ -28,7 +28,10 @@ import {
   PanListTable,
   SelectRessourcesHeader,
   FullPageLayout,
+  PanDialogInternetRequired,
 } from "pankosmia-rcl";
+
+const DOWNLOAD_URL = "/clients/download";
 
 import {
   useContext,
@@ -72,6 +75,27 @@ export default function ContentTable() {
   const openAddMenu = (event) => {
     setAddMenuAnchor(event.currentTarget);
     setAddMenuOpen(true);
+  };
+
+  // Download needs internet: when offline, ask first (PanDialogInternetRequired),
+  // switch the app online on Accept, then go
+  const [internetRequired, setInternetRequired] = useState(false);
+  const [productName, setProductName] = useState("");
+
+  useEffect(() => {
+    getJson("/api/version")
+      .then((data) => setProductName(data.json.product_name))
+      .catch((err) => console.error("Error :", err));
+  }, []);
+
+  const goToDownload = () => {
+    if (enabledRef.current) window.location.href = DOWNLOAD_URL;
+    else setInternetRequired(true);
+  };
+
+  const handleInternetAccepted = async () => {
+    const response = await postEmpty("/api/net/enable", debugRef.current);
+    if (response?.ok !== false) window.location.href = DOWNLOAD_URL;
   };
 
   // Close the menu, then run the chosen action
@@ -205,12 +229,7 @@ export default function ContentTable() {
         <ListItemText>{t("pages:content:import")}</ListItemText>
       </MenuItem>
       {internetAccess && (
-        <MenuItem
-          onClick={runAddAction(() => {
-            window.location.href = "/clients/download";
-          })}
-          disabled={!enabledRef.current}
-        >
+        <MenuItem onClick={runAddAction(goToDownload)}>
           <ListItemIcon>
             <FileDownloadOutlinedIcon fontSize="small" />
           </ListItemIcon>
@@ -300,6 +319,12 @@ export default function ContentTable() {
           closeFn={() => setImportDialogOpen(false)}
           reposModCount={reposModCount}
           setReposModCount={setReposModCount}
+        />
+        <PanDialogInternetRequired
+          internetRequired={internetRequired}
+          setInternetRequired={setInternetRequired}
+          ActionButton={handleInternetAccepted}
+          nameProduct={productName}
         />
       </Grid>
     </FullPageLayout>
