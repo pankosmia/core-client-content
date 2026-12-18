@@ -1,19 +1,40 @@
-import { Box, Fab, Menu, MenuItem, Typography, Tooltip } from "@mui/material";
+import { Box, Fab, Menu, MenuItem, Typography } from "@mui/material";
 import DriveFolderUploadOutlinedIcon from "@mui/icons-material/DriveFolderUploadOutlined";
 import CreateNewFolderOutlinedIcon from "@mui/icons-material/CreateNewFolderOutlined";
-import { useState, useContext } from "react";
+import { useState, useContext, useEffect } from "react";
 import { doI18n } from "pankosmia-lib/i18n";
-import { i18nContext, netContext, clientConfigContext } from "pankosmia-rcl";
+import { getJson, postEmpty } from "pankosmia-lib/http";
+import {
+  i18nContext,
+  netContext,
+  debugContext,
+  clientConfigContext,
+  PanDialogInternetRequired,
+} from "pankosmia-rcl";
 import ImportBurrito from "./ImportBurrito";
+
+const DOWNLOAD_URL = "/clients/download";
 
 function FabPlusMenu({ clientInterfaces, reposModCount, setReposModCount }) {
   const { i18nRef } = useContext(i18nContext);
   const { enabledRef } = useContext(netContext);
+  const { debugRef } = useContext(debugContext);
   const [importAnchorEl, setImportAnchorEl] = useState(null);
   const [createAnchorEl, setCreateAnchorEl] = useState(null);
   const [importBurritoAnchorEl, setImportBurritoAnchorEl] = useState(null);
   const importBurritoOpen = Boolean(importBurritoAnchorEl);
   const { clientConfigRef } = useContext(clientConfigContext);
+
+  // Download needs internet: when offline, ask first, switch the app online
+  // on Accept, then go
+  const [internetRequired, setInternetRequired] = useState(false);
+  const [productName, setProductName] = useState("");
+
+  useEffect(() => {
+    getJson("/api/version")
+      .then((data) => setProductName(data.json.product_name))
+      .catch((err) => console.error("Error :", err));
+  }, []);
 
   const handleImportClose = () => {
     setImportAnchorEl(null);
@@ -21,6 +42,20 @@ function FabPlusMenu({ clientInterfaces, reposModCount, setReposModCount }) {
 
   const handleCreateClose = () => {
     setCreateAnchorEl(null);
+  };
+
+  const goToDownload = () => {
+    setImportAnchorEl(null);
+    if (enabledRef.current) {
+      window.location.href = DOWNLOAD_URL;
+    } else {
+      setInternetRequired(true);
+    }
+  };
+
+  const handleInternetAccepted = async () => {
+    const response = await postEmpty("/api/net/enable", debugRef.current);
+    if (response?.ok !== false) window.location.href = DOWNLOAD_URL;
   };
 
   // Use this to set "Biblical Text" as the first item.
@@ -73,28 +108,9 @@ function FabPlusMenu({ clientInterfaces, reposModCount, setReposModCount }) {
           onClose={handleImportClose}
         >
           {internetAccess && (
-            <Tooltip
-              slotProps={{
-                popper: {
-                  modifiers: [
-                    { name: "offset", options: { offset: [15, -5] } },
-                  ],
-                },
-              }}
-              title={
-                !enabledRef?.current &&
-                doI18n("pages:content:connect_to_internet", i18nRef.current)
-              }
-            >
-              <span>
-                <MenuItem
-                  onClick={() => (window.location.href = "/clients/download")}
-                  disabled={!enabledRef.current}
-                >
-                  {doI18n("pages:content:download_content", i18nRef.current)}
-                </MenuItem>
-              </span>
-            </Tooltip>
+            <MenuItem onClick={goToDownload}>
+              {doI18n("pages:content:download_content", i18nRef.current)}
+            </MenuItem>
           )}
           <MenuItem
             onClick={(event) => {
@@ -138,6 +154,12 @@ function FabPlusMenu({ clientInterfaces, reposModCount, setReposModCount }) {
           closeFn={() => setImportBurritoAnchorEl(null)}
           reposModCount={reposModCount}
           setReposModCount={setReposModCount}
+        />
+        <PanDialogInternetRequired
+          internetRequired={internetRequired}
+          setInternetRequired={setInternetRequired}
+          ActionButton={handleInternetAccepted}
+          nameProduct={productName}
         />
       </Box>
     </>
