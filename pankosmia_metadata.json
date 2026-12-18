@@ -72,10 +72,10 @@
       "id": "Tambah"
     },
     "new": {
-      "en": "New",
-      "fr": "Nouveau",
-      "es": "Nuevo",
-      "id": "Baru"
+      "en": "Create new project",
+      "fr": "Créer un nouveau projet",
+      "es": "Crear un nuevo proyecto",
+      "id": "Buat proyek baru"
     },
     "import": {
       "en": "Import",
